@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaWhatsapp, FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaStar, FaHands, FaSearch, FaLeaf } from 'react-icons/fa';
+import { FaWhatsapp, FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaStar, FaHands, FaSearch } from 'react-icons/fa';
 import './App.css';
 
 const App = () => {
