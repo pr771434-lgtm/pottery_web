@@ -1,38 +1,341 @@
-.App {
-  text-align: center;
+/* Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+  scroll-behavior: smooth;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+:root {
+  --clay: #8B4513;
+  --beige: #FDF9F5;
+  --charcoal: #1A1A1A;
+  --terracotta: #E2725B;
+  --soft-gray: #F4F4F4;
+  --white: #FFFFFF;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--white);
+  color: var(--charcoal);
+  overflow-x: hidden;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* --- WhatsApp Floating Button --- */
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #25D366;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 50px;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  z-index: 1000;
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+  transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+}
+
+/* --- Professional Navigation --- */
+.pottery-nav {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 15px 8%;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.nav-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.brand-logo { 
+  font-family: 'Playfair Display', serif; 
+  font-size: 26px; 
+  font-weight: 800; 
+  cursor: pointer;
+}
+
+.brand-logo span { color: var(--terracotta); }
+
+/* --- Search Bar Styling --- */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: var(--soft-gray);
+  padding: 10px 20px;
+  border-radius: 50px;
+  width: 350px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.search-bar:focus-within {
+  background: white;
+  border-color: var(--terracotta);
+  box-shadow: 0 0 15px rgba(226, 114, 91, 0.1);
+}
+
+.search-icon { color: #888; margin-right: 12px; }
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+
+.nav-links a { 
+  color: var(--charcoal); 
+  text-decoration: none; 
+  margin-left: 25px; 
+  font-weight: 600; 
+  font-size: 14px; 
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* --- Hero Section --- */
+.hero-pottery {
+  height: 80vh;
+  background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1565191999001-551c187427bb?q=80&w=2000');
+  background-size: cover;
+  background-position: center;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  text-align: center;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.hero-overlay {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 60px;
+  border-radius: 20px;
+  max-width: 800px;
+  color: var(--charcoal);
+  backdrop-filter: blur(5px);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.craft-tag { 
+  color: var(--terracotta); 
+  font-weight: 800; 
+  font-size: 14px; 
+  letter-spacing: 3px; 
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hero-pottery h1 { 
+  font-family: 'Playfair Display', serif; 
+  font-size: 4.5rem; 
+  margin: 20px 0; 
+  line-height: 1.1; 
+}
+
+.highlight { color: var(--terracotta); }
+
+.explore-btn { 
+  display: inline-block; 
+  background: var(--charcoal); 
+  color: white; 
+  padding: 18px 45px; 
+  text-decoration: none; 
+  border-radius: 50px; 
+  font-weight: 700; 
+  margin-top: 25px;
+  transition: 0.3s;
+}
+
+.explore-btn:hover {
+  background: var(--terracotta);
+  transform: translateY(-3px);
+}
+
+/* --- Category Filter Tabs --- */
+.filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.filter-tabs button {
+  background: var(--white);
+  border: 1px solid #ddd;
+  padding: 10px 28px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.filter-tabs button:hover, .filter-tabs button.active {
+  background: var(--terracotta);
+  color: white;
+  border-color: var(--terracotta);
+  box-shadow: 0 8px 20px rgba(226, 114, 91, 0.2);
+}
+
+/* --- Product Grid & Cards --- */
+.grid-section { padding: 100px 8%; background: var(--beige); }
+
+.section-title { text-align: center; margin-bottom: 60px; }
+.section-title h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 15px; }
+
+.pottery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 40px;
+  min-height: 400px;
+}
+
+.pottery-card { 
+  background: white; 
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.pottery-card:hover { 
+  transform: translateY(-12px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+.img-box { 
+  position: relative; 
+  height: 350px; 
+  background: #fdfaf5;
+  overflow: hidden;
+}
+
+.img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+.item-badge { 
+  position: absolute; 
+  top: 20px; 
+  left: 20px; 
+  background: white; 
+  padding: 6px 15px; 
+  font-size: 11px; 
+  font-weight: 800; 
+  border-radius: 50px;
+  color: var(--terracotta);
+  text-transform: uppercase;
+}
+
+.details-box { padding: 25px; text-align: center; }
+.stars-row { color: #FFB400; font-size: 12px; margin-bottom: 12px; }
+
+.details-box h3 { 
+  font-size: 20px; 
+  margin-bottom: 12px; 
+  color: var(--charcoal);
+  font-weight: 700;
+}
+
+.price-tag { margin-bottom: 20px; }
+.price-new { font-size: 24px; font-weight: 800; color: var(--terracotta); }
+.price-old { text-decoration: line-through; color: #bbb; margin-left: 12px; font-size: 16px; }
+
+.amazon-btn-minimal {
+  display: block;
+  text-align: center;
+  background: var(--charcoal);
+  color: white;
+  padding: 14px;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.amazon-btn-minimal:hover { 
+  background: var(--terracotta);
+}
+
+/* --- Story Section --- */
+.story-section { padding: 120px 8%; background: var(--white); }
+.story-grid { display: flex; gap: 50px; flex-wrap: wrap; }
+
+.story-card { 
+  flex: 1; 
+  min-width: 350px; 
+  padding: 60px; 
+  background: var(--beige); 
+  border-radius: 30px;
+}
+
+.story-card h2, .story-card h3 { 
+  font-family: 'Playfair Display', serif; 
+  font-size: 2.5rem;
+  margin-bottom: 25px; 
+  color: var(--clay); 
+}
+
+.story-card p { line-height: 1.8; color: #555; font-size: 17px; }
+
+.contact-info { margin-top: 30px; }
+.contact-info p { margin-bottom: 10px; font-weight: 600; color: var(--terracotta); display: flex; align-items: center; gap: 10px; }
+
+/* --- Footer --- */
+.pottery-footer { 
+  padding: 80px 8% 40px; 
+  text-align: center; 
+  background: var(--charcoal); 
+  color: white;
+}
+
+.f-logo { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 800; margin-bottom: 15px; }
+.f-logo span { color: var(--terracotta); }
+.f-bottom { margin-top: 50px; font-size: 13px; color: #666; border-top: 1px solid #333; padding-top: 30px; }
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px;
+  font-size: 1.5rem;
+  color: #888;
+  font-weight: 600;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 1024px) {
+  .nav-top { flex-direction: column; gap: 20px; text-align: center; }
+  .search-bar { width: 100%; }
+}
+
+@media (max-width: 768px) {
+  .hero-pottery h1 { font-size: 2.8rem; }
+  .hero-overlay { padding: 40px 20px; }
+  .grid-section { padding: 60px 5%; }
+  .story-card { padding: 40px 20px; }
 }
